@@ -14,4 +14,5 @@ public interface BaseUserGrpcMapper <A extends Record, R extends GeneratedMessag
     R toProto(A result);
 
     EditCommand toEditCommand(UUID uuid, DataRequest dataRequest);
+
 }

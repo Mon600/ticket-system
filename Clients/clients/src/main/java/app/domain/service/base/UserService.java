@@ -1,7 +1,8 @@
 package app.domain.service.base;
-import app.domain.exceptions.NotFoundException;
+
 import app.domain.model.base.BaseUserModel;
 
+import java.util.List;
 import java.util.UUID;
 
 
@@ -19,5 +20,7 @@ public interface UserService<T extends BaseUserModel> {
 
     T changePassword(UUID id, String rawOldPassword, String rawNewPassword);
 
-    T delete(UUID id) throws NotFoundException;
+    T delete(UUID id);
+
+    List<T> getAll();
 }

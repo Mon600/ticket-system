@@ -20,19 +20,23 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.UUID;
 
-
+/**
+ *
+ * @param <T> - User domain type
+ */
 @RequiredArgsConstructor
-public class UserAuthCases<T extends BaseUserModel> {
+public class UserAuthCases<T extends BaseUserModel, R extends BaseRegisterCommand> {
     private final UserService<T> userService;
     private final TokenService<AccessToken> accessTokenService;
     private final RefreshTokenService<RefreshToken> refreshTokenService;
     private final PasswordService<T> passwordService;
     private final EmailSender emailSender;
-    private final UserCommandMapper<T> userCommandMapper;
+    private final UserCommandMapper<T, R> userCommandMapper;
 
     @Transactional(rollbackFor = Exception.class)
-    public TokenPair register(RegisterCommand command) {
-        T user = userService.create(userCommandMapper.fromRegister(command), command.password());
+    public TokenPair register(R command) {
+        T user = userService.create(userCommandMapper
+                .fromRegister(command), command.password());
         return issueTokens(user.getId(), user.getRole());
     }
 

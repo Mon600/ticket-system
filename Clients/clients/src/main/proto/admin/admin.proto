@@ -1,0 +1,43 @@
+syntax = "proto3";
+
+import "common/UserMessages.proto";
+import "client/client.proto";
+import "google/protobuf/empty.proto";
+import "common/TokenMessages.proto";
+
+option java_multiple_files = true;
+option java_package = "app.generated";
+option java_outer_classname = "AdminProto";
+
+service AdminService {
+  rpc RegisterEmployee (EmployeeRegisterRequest) returns (DataResponse);
+
+  rpc DeleteEmployee (DeleteEmployeeRequest) returns (DataResponse);
+
+  rpc GetAllClients (google.protobuf.Empty) returns (AllClientsResponse);
+
+  rpc GetAllEmployees (google.protobuf.Empty) returns (AllEmployeesResponse);
+}
+
+
+enum Role {
+  EMPLOYEE = 0;
+  ADMIN = 1;
+}
+
+message EmployeeRegisterRequest {
+    DataRequest baseData = 1;
+    Role role = 2;
+}
+
+message AllClientsResponse {
+  repeated ClientDataResponse items = 1;
+}
+
+message AllEmployeesResponse {
+  repeated DataResponse items = 1;
+}
+
+message DeleteEmployeeRequest {
+  string employee_uuid = 1;
+}

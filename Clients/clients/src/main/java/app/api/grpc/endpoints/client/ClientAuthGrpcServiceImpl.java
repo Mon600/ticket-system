@@ -1,8 +1,9 @@
 package app.api.grpc.endpoints.client;
 
 import app.api.grpc.endpoints.base.AuthGrpcService;
-import app.api.grpc.mapper.AuthGrpcMapper;
+import app.api.grpc.mapper.base.BaseAuthMapper;
 import app.application.cases.auth.base.UserAuthCases;
+import app.application.cases.auth.commands.RegisterCommand;
 import app.domain.model.Client;
 import app.generated.*;
 import io.grpc.stub.StreamObserver;
@@ -11,15 +12,10 @@ import org.springframework.grpc.server.service.GrpcService;
 
 @GrpcService
 public class ClientAuthGrpcServiceImpl extends ClientAuthServiceGrpc.ClientAuthServiceImplBase {
-    private final AuthGrpcService<Client> authGrpcService;
+    private final AuthGrpcService<Client, RegisterCommand, RegisterRequest> authGrpcService;
 
-    public ClientAuthGrpcServiceImpl(UserAuthCases<Client> userAuthCases, AuthGrpcMapper mapper) {
+    public ClientAuthGrpcServiceImpl(UserAuthCases<Client, RegisterCommand> userAuthCases, BaseAuthMapper<RegisterRequest, RegisterCommand> mapper) {
         this.authGrpcService = new AuthGrpcService<>(userAuthCases, mapper);
-    }
-
-    @Override
-    public void register(RegisterRequest request, StreamObserver<TokenPairResponse> responseObserver) {
-        authGrpcService.register(request, responseObserver);
     }
 
     @Override

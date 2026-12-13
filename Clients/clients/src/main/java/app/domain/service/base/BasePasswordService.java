@@ -79,7 +79,6 @@ public class BasePasswordService<T extends BaseUserModel> implements PasswordSer
         refreshTokenRepository.deleteAllByUserId(user.getId());
     }
 
-
     private String buildKey(String token) {
         return cacheKeyPrefix + hashToken(token);
     }

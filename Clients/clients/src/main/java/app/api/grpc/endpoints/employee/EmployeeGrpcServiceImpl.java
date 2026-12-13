@@ -40,9 +40,4 @@ public class EmployeeGrpcServiceImpl extends EmployeeServiceGrpc.EmployeeService
     public void edit(DataRequest request, StreamObserver<DataResponse> responseObserver) {
         userGrpcService.edit(request, responseObserver);
     }
-
-    @Override
-    public void delete(Empty request, StreamObserver<DataResponse> responseObserver) {
-        userGrpcService.delete(request, responseObserver);
-    }
 }

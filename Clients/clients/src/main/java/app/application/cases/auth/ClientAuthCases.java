@@ -1,6 +1,7 @@
 package app.application.cases.auth;
 
 import app.application.cases.auth.base.UserAuthCases;
+import app.application.cases.auth.commands.RegisterCommand;
 import app.application.mapper.client.ClientCommandMapper;
 import app.domain.model.AccessToken;
 import app.domain.model.Client;
@@ -13,7 +14,7 @@ import app.domain.service.base.UserService;
 import org.springframework.stereotype.Service;
 
 @Service
-public class ClientAuthCases extends UserAuthCases<Client> {
+public class ClientAuthCases extends UserAuthCases<Client, RegisterCommand> {
     public ClientAuthCases(UserService<Client> service,
                            TokenService<AccessToken> accessTokenService,
                            RefreshTokenService<RefreshToken> refreshTokenService,

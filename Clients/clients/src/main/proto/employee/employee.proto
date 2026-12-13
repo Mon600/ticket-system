@@ -16,7 +16,4 @@ service EmployeeService {
   rpc GetMe (google.protobuf.Empty) returns (DataResponse);
 
   rpc Edit (DataRequest) returns (DataResponse);
-
-  rpc Delete (google.protobuf.Empty) returns (DataResponse);
 }
-

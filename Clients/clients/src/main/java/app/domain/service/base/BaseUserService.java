@@ -5,6 +5,7 @@ import app.domain.exceptions.NotFoundException;
 import app.domain.model.base.BaseUserModel;
 import app.domain.port.repository.base.BaseUserRepository;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -85,10 +86,15 @@ public class BaseUserService <T extends BaseUserModel> implements UserService<T>
     }
 
     @Override
-    public T delete(UUID id) throws NotFoundException {
+    public T delete(UUID id) {
         T existsUser = repository.getById(id)
                 .orElseThrow(() -> new NotFoundException("Not found."));
         repository.delete(existsUser);
         return existsUser;
+    }
+
+    @Override
+    public List<T> getAll() {
+        return repository.getAll();
     }
 }

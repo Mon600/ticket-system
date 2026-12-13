@@ -6,6 +6,7 @@ import app.infrastructure.persistence.entity.base.BaseEntity;
 import app.infrastructure.persistence.mapper.BasePersistenceMapper;
 import org.springframework.data.jpa.repository.JpaRepository;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -32,30 +33,32 @@ public class BaseRepositoryAdapter <
         this.mapper = mapper;
     }
 
-    public D save(D model) {
+    @Override
+    public void save(D model) {
         E entity = mapper.toEntity(model);
-        E savedEntity = repository.saveAndFlush(entity);
-        return mapper.toDomain(savedEntity);
+        repository.save(entity);
     }
 
+    @Override
     public D saveAndFlush(D model) {
         E entity = mapper.toEntity(model);;
         E savedEntity = repository.saveAndFlush(entity);
         return mapper.toDomain(savedEntity);
     }
 
+    @Override
     public Optional<D> getById(UUID id) {
         Optional<E> entity = repository.findById(id);
         return entity.map(mapper::toDomain);
     }
 
-
-    public D update(D model) {
-        E entity = mapper.toEntity(model);
-        E savedEntity = repository.save(entity);
-        return mapper.toDomain(savedEntity);
+    @Override
+    public List<D> getAll() {
+        List<E> entities = repository.findAll();
+        return entities.stream().map(mapper::toDomain).toList();
     }
 
+    @Override
     public void delete(D model) {
         E entity = mapper.toEntity(model);
         repository.delete(entity);

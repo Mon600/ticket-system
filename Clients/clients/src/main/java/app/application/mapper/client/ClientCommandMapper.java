@@ -9,7 +9,7 @@ import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
 @Mapper(config = ApplicationMapperConfig.class)
-public interface ClientCommandMapper extends UserCommandMapper<Client> {
+public interface ClientCommandMapper extends UserCommandMapper<Client, RegisterCommand> {
     @Mapping(target = "role", constant = "CLIENT")
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "hashedPassword", ignore = true)
