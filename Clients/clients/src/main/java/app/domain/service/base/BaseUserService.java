@@ -4,9 +4,9 @@ import app.domain.exceptions.InvalidDataException;
 import app.domain.exceptions.NotFoundException;
 import app.domain.model.base.BaseUserModel;
 import app.domain.port.repository.base.BaseUserRepository;
+import app.domain.port.security.PasswordHasher;
 
 import java.util.List;
-import java.util.Optional;
 import java.util.UUID;
 
 /**
@@ -15,45 +15,28 @@ import java.util.UUID;
  */
 
 public class BaseUserService <T extends BaseUserModel> implements UserService<T> {
-    protected final PasswordService<T> passwordService;
+    protected final PasswordHasher passwordHasher;
     protected final BaseUserRepository<T> repository;
-    private final String dummyHash;
+
 
     public BaseUserService(
-            PasswordService<T> passwordService,
+            PasswordHasher passwordHasher,
             BaseUserRepository<T> repository
     ) {
-        this.passwordService = passwordService;
+        this.passwordHasher = passwordHasher;
         this.repository = repository;
-        this.dummyHash = passwordService.encode("dummy" + UUID.randomUUID());
     }
 
     @Override
     public T create(T user, String rawPassword) {
-        String hashedPassword = passwordService.encode(rawPassword);
+        String hashedPassword = passwordHasher.hash(rawPassword);
         user.setHashedPassword(hashedPassword);
         return repository.saveAndFlush(user);
     }
 
     @Override
     public T get(UUID id) {
-        return repository.getById(id)
-                .orElseThrow(() -> new NotFoundException("Not found."));
-    }
-
-    @Override
-    public T getProtected(String email, String rawPassword) {
-        Optional<T> userOpt = repository.getByEmail(email);
-
-        String hashedPassword = userOpt
-                .map(T::getHashedPassword)
-                .orElse(dummyHash);
-
-        if (passwordService.validate(rawPassword, hashedPassword) && userOpt.isPresent()) {
-            return userOpt.get();
-        } else {
-            throw new InvalidDataException("Wrong password or email");
-        }
+        return getOrThrow(id);
     }
 
     @Override
@@ -64,8 +47,7 @@ public class BaseUserService <T extends BaseUserModel> implements UserService<T>
 
     @Override
     public T edit(UUID id, T user) {
-        T existsUser = repository.getById(id)
-                .orElseThrow(() -> new NotFoundException("Not found."));
+        T existsUser = getOrThrow(id);
         existsUser.setName(user.getName());
         existsUser.setSurname(user.getSurname());
         existsUser.setEmail(user.getEmail());
@@ -75,10 +57,9 @@ public class BaseUserService <T extends BaseUserModel> implements UserService<T>
 
     @Override
     public T changePassword(UUID id, String rawOldPassword, String rawNewPassword) {
-        T existsUser = repository.getById(id)
-                .orElseThrow(() -> new NotFoundException("Not found."));
-        if (passwordService.validate(rawOldPassword, existsUser.getHashedPassword())) {
-            existsUser.setHashedPassword(passwordService.encode(rawNewPassword));
+        T existsUser = getOrThrow(id);
+        if (passwordHasher.validate(rawOldPassword, existsUser.getHashedPassword())) {
+            existsUser.setHashedPassword(passwordHasher.hash(rawNewPassword));
             return repository.saveAndFlush(existsUser);
         } else {
             throw new InvalidDataException("Wrong password.");
@@ -87,8 +68,7 @@ public class BaseUserService <T extends BaseUserModel> implements UserService<T>
 
     @Override
     public T delete(UUID id) {
-        T existsUser = repository.getById(id)
-                .orElseThrow(() -> new NotFoundException("Not found."));
+        T existsUser = getOrThrow(id);
         repository.delete(existsUser);
         return existsUser;
     }
@@ -96,5 +76,10 @@ public class BaseUserService <T extends BaseUserModel> implements UserService<T>
     @Override
     public List<T> getAll() {
         return repository.getAll();
+    }
+
+    private T getOrThrow(UUID id) {
+        return repository.getById(id)
+                .orElseThrow(() -> new NotFoundException("Not found."));
     }
 }

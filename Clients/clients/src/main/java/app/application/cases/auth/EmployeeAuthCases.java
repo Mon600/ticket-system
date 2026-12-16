@@ -1,32 +1,35 @@
 package app.application.cases.auth;
 
-import app.application.cases.admin.commands.EmployeeRegisterCommand;
 import app.application.cases.auth.base.UserAuthCases;
-import app.application.mapper.employee.EmployeeCommandMapper;
+import app.application.cases.token.TokenCases;
 import app.domain.model.AccessToken;
 import app.domain.model.Employee;
 import app.domain.model.RefreshToken;
 import app.domain.port.notification.EmailSender;
-import app.domain.service.base.PasswordService;
-import app.domain.service.base.RefreshTokenService;
-import app.domain.service.base.TokenService;
+import app.domain.port.security.Authenticator;
+import app.domain.port.security.PasswordHasher;
+import app.domain.port.security.TokenProvider;
+import app.domain.service.base.PasswordResetTokenService;
 import app.domain.service.base.UserService;
 import org.springframework.stereotype.Service;
 
 @Service
-public class EmployeeAuthCases extends UserAuthCases<Employee, EmployeeRegisterCommand> {
+public class EmployeeAuthCases extends UserAuthCases<Employee> {
     public EmployeeAuthCases(UserService<Employee> service,
-                             TokenService<AccessToken> accessTokenService,
-                             RefreshTokenService<RefreshToken> refreshTokenService,
-                             PasswordService<Employee> passwordService,
+                             TokenProvider<AccessToken> accessTokenProvider,
+                             TokenProvider<RefreshToken> refreshTokenProvider,
+                             PasswordResetTokenService<Employee> passwordResetService,
+                             PasswordHasher passwordHasher,
                              EmailSender emailSender,
-                             EmployeeCommandMapper commandMapper) {
-        super(
-                service,
-                accessTokenService,
-                refreshTokenService,
-                passwordService,
+                             Authenticator<Employee> authenticator,
+                             TokenCases tokenCases) {
+        super(service,
+                accessTokenProvider,
+                refreshTokenProvider,
+                passwordResetService,
+                passwordHasher,
                 emailSender,
-                commandMapper);
+                authenticator,
+                tokenCases);
     }
 }

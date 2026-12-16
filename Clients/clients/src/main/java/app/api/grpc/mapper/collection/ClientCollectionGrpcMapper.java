@@ -1,4 +1,4 @@
-package app.api.grpc.mapper;
+package app.api.grpc.mapper.collection;
 
 import app.api.grpc.mapper.base.BaseCollectionGrpcMapper;
 import app.api.grpc.mapper.config.GrpcMapperConfig;

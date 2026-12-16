@@ -12,8 +12,6 @@ public interface UserService<T extends BaseUserModel> {
 
     T get(UUID id);
 
-    T getProtected(String email, String password);
-
     T getByEmail(String email);
 
     T edit(UUID id, T user);

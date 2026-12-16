@@ -10,9 +10,6 @@ import lombok.Getter;
 
 import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
-import java.util.HexFormat;
 import java.util.UUID;
 
 @Getter
@@ -38,6 +35,9 @@ public abstract class BaseJwtProviderAdapter<T extends BaseTokenModel> implement
 
     @Override
     public abstract void revokeToken(String token);
+
+    @Override
+    public abstract void revokeAll(UUID subject);
 
     @Override
     public Role getRole(String token) {
@@ -66,16 +66,5 @@ public abstract class BaseJwtProviderAdapter<T extends BaseTokenModel> implement
     {
         Claims claims = getClaims(token);
         return claims.getId();
-    }
-
-
-    protected String hashToken(String rawToken) {
-        try {
-            MessageDigest digest = MessageDigest.getInstance("SHA-256");
-            byte[] hashBytes = digest.digest(rawToken.getBytes(StandardCharsets.UTF_8));
-            return HexFormat.of().formatHex(hashBytes);
-        } catch (NoSuchAlgorithmException e) {
-            throw new RuntimeException("No such algorithm");
-        }
     }
 }

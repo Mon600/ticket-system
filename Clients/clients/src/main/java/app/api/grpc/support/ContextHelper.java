@@ -1,6 +1,8 @@
 package app.api.grpc.support;
 
-import app.api.grpc.interceptor.AuthInterceptor;
+import app.api.grpc.interceptor.exception.InvalidTokenException;
+import app.api.grpc.interceptor.utils.BearerExtractor;
+
 import java.util.UUID;
 
 public class ContextHelper {
@@ -8,20 +10,29 @@ public class ContextHelper {
     private ContextHelper() {}
 
     public static UUID getUserIdFromContext() {
-        String userId = AuthInterceptor.USER_ID_CONTEXT_KEY.get();
+        String userId = BearerExtractor.USER_ID_CONTEXT_KEY.get();
         try {
             return UUID.fromString(userId);
         } catch (IllegalArgumentException e) {
-            throw new IllegalStateException("Invalid token");
+            throw new InvalidTokenException("Invalid token");
         }
     }
 
     public static String getAccessTokenFromContext() {
-        String token = AuthInterceptor.ACCESS_TOKEN_CONTEXT_KEY.get();
+        String token = BearerExtractor.ACCESS_TOKEN_CONTEXT_KEY.get();
         try {
             return token;
         } catch (IllegalArgumentException e) {
-            throw new IllegalStateException("Invalid token");
+            throw new InvalidTokenException("Invalid token");
+        }
+    }
+
+    public static String getRoleFromContext() {
+        String role = BearerExtractor.ROLE_CONTEXT_KEY.get();
+        try {
+            return role;
+        } catch (IllegalArgumentException e) {
+            throw new InvalidTokenException("Invalid token");
         }
     }
 

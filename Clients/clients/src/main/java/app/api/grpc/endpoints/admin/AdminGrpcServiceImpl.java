@@ -1,9 +1,10 @@
 package app.api.grpc.endpoints.admin;
 
-import app.api.grpc.mapper.AdminGrpcMapper;
 import app.api.grpc.mapper.base.BaseCollectionGrpcMapper;
+import app.api.grpc.mapper.base.BaseRegisterGrpcMapper;
 import app.api.grpc.mapper.base.BaseUserGrpcMapper;
 import app.application.cases.admin.AdminCases;
+import app.application.cases.admin.commands.EmployeeRegisterCommand;
 import app.application.cases.user.results.BaseUserResult;
 import app.application.cases.user.results.ClientResult;
 import app.generated.*;
@@ -18,7 +19,7 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class AdminGrpcServiceImpl extends AdminServiceGrpc.AdminServiceImplBase {
     private final AdminCases adminCases;
-    private final AdminGrpcMapper authGrpcMapper;
+    private final BaseRegisterGrpcMapper<EmployeeRegisterRequest, EmployeeRegisterCommand> registerMapper;
     private final BaseUserGrpcMapper<BaseUserResult, DataResponse> employeeGrpcMapper;
     private final BaseCollectionGrpcMapper<BaseUserResult, AllEmployeesResponse, DataResponse> employeesCollectionGrpcMapper;
     private final BaseCollectionGrpcMapper<ClientResult, AllClientsResponse, ClientDataResponse> clientsCollectionGrpcMapper;
@@ -28,7 +29,7 @@ public class AdminGrpcServiceImpl extends AdminServiceGrpc.AdminServiceImplBase 
         streamObserver.onNext(
                 employeeGrpcMapper.toProto(
                         adminCases.register(
-                                authGrpcMapper.fromRegisterDto(request)
+                                registerMapper.fromRegisterDto(request)
                         )
                 )
         );

@@ -19,4 +19,6 @@ public interface TokenProvider<T extends BaseTokenModel> {
     T validateAndGetToken(String token);
 
     void revokeToken(String token);
+
+    void revokeAll(UUID subject);
 }

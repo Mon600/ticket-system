@@ -11,12 +11,12 @@ public class PasswordHasherAdapter implements PasswordHasher {
     private final PasswordEncoder encoder;
 
     @Override
-    public Boolean validatePassword(String rawPassword, String hashedPassword) {
+    public Boolean validate(String rawPassword, String hashedPassword) {
         return encoder.matches(rawPassword, hashedPassword);
     }
 
     @Override
-    public String hashPassword(String password) {
+    public String hash(String password) {
         return encoder.encode(password);
     }
 }

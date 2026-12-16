@@ -2,6 +2,8 @@ package app.api.grpc.endpoints.client;
 
 import app.api.grpc.endpoints.base.AuthGrpcService;
 import app.api.grpc.mapper.base.BaseAuthMapper;
+import app.api.grpc.mapper.base.BaseRegisterGrpcMapper;
+import app.application.cases.auth.ClientRegistrationCase;
 import app.application.cases.auth.base.UserAuthCases;
 import app.application.cases.auth.commands.RegisterCommand;
 import app.domain.model.Client;
@@ -12,10 +14,30 @@ import org.springframework.grpc.server.service.GrpcService;
 
 @GrpcService
 public class ClientAuthGrpcServiceImpl extends ClientAuthServiceGrpc.ClientAuthServiceImplBase {
-    private final AuthGrpcService<Client, RegisterCommand, RegisterRequest> authGrpcService;
+    private final AuthGrpcService<Client> authGrpcService;
+    private final BaseRegisterGrpcMapper<RegisterRequest, RegisterCommand> registerMapper;
+    private final ClientRegistrationCase clientRegistrationCase;
+    private final BaseAuthMapper mapper;
 
-    public ClientAuthGrpcServiceImpl(UserAuthCases<Client, RegisterCommand> userAuthCases, BaseAuthMapper<RegisterRequest, RegisterCommand> mapper) {
+
+    public ClientAuthGrpcServiceImpl(UserAuthCases<Client> userAuthCases,
+                                     BaseAuthMapper mapper,
+                                     BaseRegisterGrpcMapper<RegisterRequest, RegisterCommand> registerMapper,
+                                     ClientRegistrationCase clientRegistrationCase) {
         this.authGrpcService = new AuthGrpcService<>(userAuthCases, mapper);
+        this.clientRegistrationCase = clientRegistrationCase;
+        this.mapper = mapper;
+        this.registerMapper = registerMapper;
+    }
+
+    @Override
+    public void register(RegisterRequest request, StreamObserver<TokenPairResponse> responseObserver) {
+        TokenPairResponse tokenPair = mapper.fromTokenDto(clientRegistrationCase.register(
+                        registerMapper.fromRegisterDto(request)
+                )
+        );
+        responseObserver.onNext(tokenPair);
+        responseObserver.onCompleted();
     }
 
     @Override

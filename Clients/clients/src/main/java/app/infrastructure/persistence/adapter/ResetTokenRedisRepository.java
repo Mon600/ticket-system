@@ -8,7 +8,7 @@ import org.springframework.stereotype.Repository;
 
 import java.time.Duration;
 
-@Repository("ResetTokenRedisRepository")
+@Repository("resetTokenRedisRepository")
 public class ResetTokenRedisRepository extends BaseRedisAdapter<String> {
     public ResetTokenRedisRepository(
             StringRedisTemplate stringRedisTemplate,

@@ -2,7 +2,7 @@ package app.infrastructure.persistence.adapter.base;
 
 import app.domain.model.base.BaseUserModel;
 import app.domain.port.repository.base.BaseUserRepository;
-import app.infrastructure.persistence.entity.base.UserEntity;
+import app.infrastructure.persistence.entity.base.BaseUserEntity;
 import app.infrastructure.persistence.jpa.base.EmailSearchableRepository;
 import app.infrastructure.persistence.mapper.BaseUserPersistenceMapper;
 
@@ -19,7 +19,7 @@ import java.util.Optional;
 
 public class BaseUserRepositoryAdapter<
         D extends BaseUserModel,
-        E extends UserEntity,
+        E extends BaseUserEntity,
         M extends BaseUserPersistenceMapper<D, E>,
         R extends EmailSearchableRepository<E>>
         extends BaseRepositoryAdapter<D, E, M, R>

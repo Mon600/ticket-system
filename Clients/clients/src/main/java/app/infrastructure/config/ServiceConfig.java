@@ -5,77 +5,70 @@ import app.domain.model.Client;
 import app.domain.model.Employee;
 import app.domain.model.RefreshToken;
 import app.domain.port.redis.base.BaseRedisRepository;
-import app.domain.port.repository.RefreshTokenRepository;
 import app.domain.port.repository.base.BaseUserRepository;
 import app.domain.port.security.PasswordHasher;
-import app.domain.port.security.RefreshTokenProvider;
 import app.domain.port.security.TokenProvider;
 import app.domain.service.auth.AuthService;
-import app.domain.service.base.*;
-import app.domain.service.common.RefreshTokenServiceImpl;
-import app.domain.service.common.TokenServiceImpl;
+import app.domain.service.base.BasePasswordResetTokenService;
+import app.domain.service.base.BaseUserService;
+import app.domain.service.base.PasswordResetTokenService;
+import app.domain.service.base.UserService;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
 public class ServiceConfig {
-    @Bean
-    public TokenService<AccessToken> accessTokenService(TokenProvider<AccessToken> provider) {
-        return new TokenServiceImpl<>(provider);
-    }
-
-    @Bean
-    public RefreshTokenService<RefreshToken> refreshTokenService(RefreshTokenProvider<RefreshToken> provider) {
-        return new RefreshTokenServiceImpl<>(provider);
-    }
 
     @Bean
     public AuthService authService(
-            TokenService<RefreshToken> refreshTokenService,
-            TokenService<AccessToken> accessTokenService) {
+            TokenProvider<RefreshToken> refreshTokenService,
+            TokenProvider<AccessToken> accessTokenService) {
         return new AuthService(refreshTokenService, accessTokenService);
     }
 
     @Bean
-    public BasePasswordService<Client> clientPasswordService(
-            BaseUserRepository<Client> clientRepository,
-            RefreshTokenRepository refreshTokenRepository,
-            @Qualifier("ResetTokenRedisRepository") BaseRedisRepository<String> redisRepository,
+    public PasswordResetTokenService<Client> clientPasswordResetTokenService(
+            BaseUserRepository<Client> userRepository,
+            @Qualifier("resetTokenRedisRepository") BaseRedisRepository<String> redisRepository,
             PasswordHasher passwordHasher
-            ) {
-        String cachePrefix = "CLIENT_";
-        return new BasePasswordService<>(
-                clientRepository,
-                refreshTokenRepository,
+
+    ) {
+        return new BasePasswordResetTokenService<>(
+                userRepository,
                 redisRepository,
-                passwordHasher,
-                cachePrefix
+                "CLIENT:",
+                passwordHasher
         );
     }
 
     @Bean
-    public BaseUserService<Client> clientService(
-            PasswordService<Client> passwordService,
-            BaseUserRepository<Client> repository) {
-        return new BaseUserService<>(passwordService, repository);
+    public PasswordResetTokenService<Employee> employeePasswordResetTokenService(
+            BaseUserRepository<Employee> userRepository,
+            @Qualifier("resetTokenRedisRepository") BaseRedisRepository<String> redisRepository,
+            PasswordHasher passwordHasher
+
+    ) {
+        return new BasePasswordResetTokenService<>(
+                userRepository,
+                redisRepository,
+                "EMPLOYEE:",
+                passwordHasher
+        );
     }
 
     @Bean
-    public BasePasswordService<Employee> passwordService(
-            BaseUserRepository<Employee> repository,
-            RefreshTokenRepository refreshTokenRepository,
-            @Qualifier("ResetTokenRedisRepository") BaseRedisRepository<String> redisRepository,
-            PasswordHasher passwordHasher
-    ) {
-        String cachePrefix = "EMPLOYEE_";
-        return new BasePasswordService<>(repository, refreshTokenRepository, redisRepository, passwordHasher, cachePrefix);
+    public UserService<Client> clientService(
+            PasswordHasher passwordHasher,
+            BaseUserRepository<Client> repository) {
+        return new BaseUserService<>(passwordHasher, repository);
     }
+
 
     @Bean
     public UserService<Employee> employeeService(
-            PasswordService<Employee> passwordService,
+            PasswordHasher passwordHasher,
             BaseUserRepository<Employee> repository) {
-        return new BaseUserService<>(passwordService, repository);
+        return new BaseUserService<>(passwordHasher, repository);
     }
 }

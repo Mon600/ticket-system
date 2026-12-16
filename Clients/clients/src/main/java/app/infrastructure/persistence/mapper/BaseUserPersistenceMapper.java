@@ -1,7 +1,7 @@
 package app.infrastructure.persistence.mapper;
 
 import app.domain.model.base.BaseUserModel;
-import app.infrastructure.persistence.entity.base.UserEntity;
+import app.infrastructure.persistence.entity.base.BaseUserEntity;
 import org.mapstruct.Mapping;
 
 /**
@@ -12,7 +12,7 @@ import org.mapstruct.Mapping;
 
 public interface BaseUserPersistenceMapper<
         D extends BaseUserModel,
-        E extends UserEntity
+        E extends BaseUserEntity
         > extends BasePersistenceMapper<D, E> {
     @Mapping(source = "name", target = "firstName")
     @Mapping(source = "surname", target = "lastName")

@@ -30,15 +30,36 @@ spring:
 grpc:
   auth:
     employees-only-methods:
-      - "EmployeeService/*"
-      - "*/GetById"
-      - "*/GetByEmail"
+      - methods:
+        - "EmployeeService/ChangePassword"
+        - "EmployeeService/GetById"
+        - "EmployeeService/GetByEmail"
+        - "ClientService/GetById"
+        - "ClientService/GetByEmail"
+        roles:
+        - "EMPLOYEE"
+        - "ADMIN"
+      - methods:
+          - ClientAuthService/ChangePassw
+#      - methods:
+#          - "AdminService/RegisterEmployee"
+#          - "AdminService/DeleteEmployee"
+#          - "AdminService/GetAllClients"
+#          - "AdminService/GetAllEmployees"
+#        roles:
+#            - "ADMIN"
     public-methods:
-      - "AdminService/*"
-      - "*/Register"
-      - "*/Login"
-      - "*/ResetPassword"
-      - "*/RefreshToken"
-      - "*/GetResetPasswordToken"
+      - "AdminService/RegisterEmployee"
+      - "AdminService/DeleteEmployee"
+      - "AdminService/GetAllClients"
+      - "AdminService/GetAllEmployees"
+      - "ClientAuthService/Register"
+      - "ClientAuthService/Login"
+      - "ClientAuthService/GetResetPasswordToken"
+      - "ClientAuthService/ResetPassword"
+      - "EmployeeAuthService/Login"
+      - "EmployeeAuthService/GetResetPasswordToken"
+      - "EmployeeAuthService/ResetPassword"
+      - "TokenService/RefreshToken"
       - grpc.reflection.v1.ServerReflection/ServerReflectionInfo
       - grpc.reflection.v1alpha.ServerReflection/ServerReflectionInfo

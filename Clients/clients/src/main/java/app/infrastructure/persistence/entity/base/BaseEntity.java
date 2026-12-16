@@ -1,15 +1,19 @@
 package app.infrastructure.persistence.entity.base;
 
+import jakarta.persistence.*;
+import lombok.*;
 
-import java.time.Instant;
 import java.util.UUID;
 
-public interface BaseEntity {
-    UUID getId();
+@SuperBuilder
+@MappedSuperclass
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+public abstract class BaseEntity extends BaseAuditableEntity{
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
+    private UUID id;
 
-    Instant getCreatedAt();
-    void setCreatedAt(Instant createdAt);
-
-    Instant getUpdatedAt();
-    void setUpdatedAt(Instant updatedAt);
 }

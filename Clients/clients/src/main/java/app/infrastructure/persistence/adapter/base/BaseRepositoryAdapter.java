@@ -2,7 +2,7 @@ package app.infrastructure.persistence.adapter.base;
 
 import app.domain.model.base.BaseModel;
 import app.domain.port.repository.base.BaseRepository;
-import app.infrastructure.persistence.entity.base.BaseEntity;
+import app.infrastructure.persistence.entity.base.BaseAuditableEntity;
 import app.infrastructure.persistence.mapper.BasePersistenceMapper;
 import org.springframework.data.jpa.repository.JpaRepository;
 
@@ -22,7 +22,7 @@ import java.util.UUID;
 
 public class BaseRepositoryAdapter <
         D extends BaseModel,
-        E extends BaseEntity,
+        E extends BaseAuditableEntity,
         M extends BasePersistenceMapper<D, E>,
         R extends JpaRepository<E, UUID>> implements BaseRepository<D> {
     protected final R repository;

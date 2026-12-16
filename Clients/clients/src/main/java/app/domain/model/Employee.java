@@ -9,5 +9,4 @@ import lombok.experimental.SuperBuilder;
 @Getter
 @Setter
 @SuperBuilder
-public class Employee extends BaseUserModel {
-}
+public class Employee extends BaseUserModel { }

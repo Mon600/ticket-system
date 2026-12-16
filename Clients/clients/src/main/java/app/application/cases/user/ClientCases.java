@@ -6,7 +6,7 @@ import app.application.mapper.client.ClientCommandMapper;
 import app.application.mapper.client.ClientResultMapper;
 import app.domain.model.Client;
 import app.domain.model.RefreshToken;
-import app.domain.service.base.RefreshTokenService;
+import app.domain.port.security.TokenProvider;
 import app.domain.service.base.UserService;
 import org.springframework.stereotype.Service;
 
@@ -16,8 +16,8 @@ public class ClientCases extends UserCases<Client, ClientResult> {
             UserService<Client> service,
             ClientResultMapper resultMapper,
             ClientCommandMapper commandMapper,
-            RefreshTokenService<RefreshToken> refreshTokenService
+            TokenProvider<RefreshToken> refreshTokenProvider
     ) {
-        super(service, resultMapper, commandMapper, refreshTokenService);
+        super(service, resultMapper, commandMapper, refreshTokenProvider);
     }
 }

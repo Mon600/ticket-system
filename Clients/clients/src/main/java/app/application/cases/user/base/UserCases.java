@@ -1,12 +1,11 @@
 package app.application.cases.user.base;
 
-import app.application.cases.auth.base.BaseRegisterCommand;
 import app.application.cases.user.commands.EditCommand;
 import app.application.mapper.base.UserCommandMapper;
 import app.application.mapper.base.UserResultMapper;
 import app.domain.model.RefreshToken;
 import app.domain.model.base.BaseUserModel;
-import app.domain.service.base.RefreshTokenService;
+import app.domain.port.security.TokenProvider;
 import app.domain.service.base.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.transaction.annotation.Transactional;
@@ -23,8 +22,8 @@ import java.util.UUID;
 public class UserCases <T extends BaseUserModel, R extends Record>{
     private final UserService<T> userService;
     private final UserResultMapper<T, R> userResultMapper;
-    private final UserCommandMapper<T, ? extends BaseRegisterCommand> userCommandMapper;
-    private final RefreshTokenService<RefreshToken> refreshTokenRefreshTokenService;
+    private final UserCommandMapper<T> userCommandMapper;
+    private final TokenProvider<RefreshToken> refreshTokenRefreshTokenService;
 
 
     @Transactional(rollbackFor = Exception.class, readOnly = true)

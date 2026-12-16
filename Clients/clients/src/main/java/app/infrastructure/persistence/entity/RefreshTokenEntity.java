@@ -1,30 +1,23 @@
 package app.infrastructure.persistence.entity;
 
-import app.infrastructure.persistence.entity.base.BaseEntity;
+import app.infrastructure.persistence.entity.base.BaseAuditableEntity;
 import jakarta.persistence.*;
 import lombok.*;
-import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.UpdateTimestamp;
 
-import java.time.Instant;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Entity
 @Getter
 @Setter
-@Builder
-@NoArgsConstructor
-@AllArgsConstructor
+@SuperBuilder
 @Table(name = "refresh_tokens", indexes = {
         @Index(name = "idx_user_id", columnList = "user_uuid"),
         @Index(name = "idx_hash_and_revoked", columnList = "token_hash, revoked")
 })
-public class RefreshTokenEntity implements BaseEntity {
-    @Version
-    @Builder.Default
-    private Long version = 0L;
-
+@AllArgsConstructor
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+public class RefreshTokenEntity extends BaseAuditableEntity {
     @Id
     private UUID id;
 
@@ -44,11 +37,4 @@ public class RefreshTokenEntity implements BaseEntity {
     @Builder.Default
     private Boolean revoked = false;
 
-    @CreationTimestamp
-    @Column(name = "created_at")
-    private Instant createdAt;
-
-    @UpdateTimestamp
-    @Column(name = "updated_at")
-    private Instant updatedAt;
 }
