@@ -8,5 +8,7 @@ public interface PasswordResetTokenService<T extends BaseUserModel> {
 
     T getUserByToken(String token);
 
+    boolean consumeToken(String token);
+
     void resetPassword(T user, String newPassword);
 }

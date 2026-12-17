@@ -16,8 +16,8 @@ spring:
           writetimeout: 5000
   data:
     redis:
-      host: ${REDIS_HOST:6379}
-      port: ${REDIS_PORT:127.0.0.1}
+      host: ${REDIS_HOST:127.0.0.1}
+      port: ${REDIS_PORT:6379}
   datasource:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/postgres}
     username: ${DB_USERNAME:postgres}
@@ -51,8 +51,6 @@ grpc:
         roles:
         - "EMPLOYEE"
         - "ADMIN"
-      - methods:
-          - ClientAuthService/ChangePassw
       - methods:
           - "AdminService/RegisterEmployee"
           - "AdminService/DeleteEmployee"

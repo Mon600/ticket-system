@@ -13,7 +13,7 @@ import org.mapstruct.Mapping;
 @Mapper(config = GrpcMapperConfig.class)
 public interface TokenGrpcMapper {
 
-    TokenPairResponse ToProto(TokenPair application);
+    TokenPairResponse toProto(TokenPair application);
 
     @Mapping(target = "accessToken", source = "access")
     @Mapping(target = "refreshToken", source = "refresh")
@@ -30,5 +30,4 @@ public interface TokenGrpcMapper {
                 .setLogoutStatus(logoutStatus)
                 .build();
     }
-
 }

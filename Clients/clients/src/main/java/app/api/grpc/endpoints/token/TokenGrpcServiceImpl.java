@@ -31,7 +31,7 @@ public class TokenGrpcServiceImpl extends TokenServiceGrpc.TokenServiceImplBase 
     @Override
     public void refreshToken(TokenRequest message, StreamObserver<TokenPairResponse> responseObserver) {
         responseObserver.onNext(
-                mapper.ToProto(
+                mapper.toProto(
                         tokenCases.refreshTokens(message.getToken()
                         )
                 )

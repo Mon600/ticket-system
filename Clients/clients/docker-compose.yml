@@ -44,7 +44,6 @@ services:
       DB_URL: jdbc:postgresql://postgres:5432/${DB_NAME:-auth_db}
       REDIS_HOST: redis
     ports:
-      - "${SERVER_PORT:-8080}:8080"
       - "${GRPC_PORT:-9090}:9090"
     depends_on:
       postgres:

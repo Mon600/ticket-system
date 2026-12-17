@@ -8,6 +8,7 @@ import app.infrastructure.persistence.jpa.RefreshTokenJpaRepository;
 import app.infrastructure.persistence.mapper.RefreshTokenPersistenceMapper;
 import org.springframework.stereotype.Repository;
 
+import java.util.Optional;
 import java.util.UUID;
 
 @Repository
@@ -19,6 +20,12 @@ public class RefreshTokenRepositoryAdapter
 
     public RefreshTokenRepositoryAdapter(RefreshTokenJpaRepository repository, RefreshTokenPersistenceMapper mapper) {
         super(repository, mapper);
+    }
+
+    @Override
+    public RefreshToken findByHash(String token) {
+        Optional<RefreshTokenEntity> entityOpt = repository.findTokenByHashedTokenAndRevokedFalse(token);
+        return entityOpt.map(mapper::toDomain).orElse(null);
     }
 
     @Override

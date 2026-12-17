@@ -1,5 +1,6 @@
 package app.infrastructure.security.adapter;
 
+import app.domain.exceptions.InvalidDataException;
 import app.domain.model.RefreshToken;
 import app.domain.model.Role;
 import app.infrastructure.persistence.adapter.RefreshTokenRepositoryAdapter;
@@ -12,7 +13,6 @@ import org.springframework.stereotype.Service;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.Date;
-import java.util.Optional;
 import java.util.UUID;
 
 import static app.domain.util.TokenHasher.hashToken;
@@ -61,20 +61,25 @@ public class RefreshJwtProviderAdapter
 
     @Override
     public Boolean validateToken(String token) {
-        return (validateAndGetToken(token) != null);
+        try {
+            RefreshToken refreshToken = validateAndGetToken(token);
+            return refreshToken == null;
+        } catch (InvalidDataException e) {
+            return false;
+        }
     }
     
     @Override
     public RefreshToken validateAndGetToken(String token) {
         Claims claims = getClaims(token);
-        Instant expiresAt = claims.getExpiration().toInstant();
-        UUID jti = UUID.fromString(claims.get("jti").toString());
-        Role role = Role.valueOf(claims.get("role").toString());
-        UUID subject = UUID.fromString(claims.getSubject());
-        Optional<RefreshToken> existsToken = repository.getById(jti);
-        if (existsToken.isEmpty()) {
+        RefreshToken existsToken = repository.findByHash(hashToken(token));
+        if (existsToken.getExpiresAt() == null || !existsToken.getExpiresAt().isAfter(Instant.now())) {
             return null;
         }
-        return new RefreshToken(jti, token, role, subject, expiresAt, false);
+        if (!existsToken.getSubject().equals(UUID.fromString(claims.getSubject()))) {
+            return null;
+        }
+        existsToken.setToken(token);
+        return existsToken;
     }
 }

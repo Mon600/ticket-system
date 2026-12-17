@@ -20,8 +20,11 @@
         }
 
         public T getByKeyAndDelete(String key) {
-
             return redisTemplate.opsForValue().getAndDelete(key);
+        }
+
+        public void deleteCache(String key) {
+            redisTemplate.delete(key);
         }
 
         public void putCache(String key, T value) {

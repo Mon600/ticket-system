@@ -44,7 +44,10 @@ public class BasePasswordResetTokenService<T extends BaseUserModel> implements P
     @Override
     public T getUserByToken(String token) {
         String key = buildKey(token);
-        String value = redisRepository.getByKeyAndDelete(key);
+        String value = redisRepository.getByKey(key);
+        if (value == null) {
+            throw new NotFoundException("Wrong reset token");
+        }
         return userRepository.getByEmail(value).orElseThrow(() -> new NotFoundException("Wrong reset token"));
     }
 
@@ -52,6 +55,12 @@ public class BasePasswordResetTokenService<T extends BaseUserModel> implements P
     public void resetPassword(T user, String newPassword) {
         user.setHashedPassword(passwordHasher.hash(newPassword));
         userRepository.save(user);
+    }
+
+    @Override
+    public boolean consumeToken(String token) {
+        String key = buildKey(token);
+        return redisRepository.getByKeyAndDelete(key) != null;
     }
 
     private String buildKey(String token) {

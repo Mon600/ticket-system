@@ -9,6 +9,7 @@ import app.application.cases.auth.commands.ResetTokenCommand;
 import app.application.cases.token.TokenCases;
 import app.application.cases.token.results.TokenPair;
 import app.domain.exceptions.InvalidDataException;
+import app.domain.exceptions.NotFoundException;
 import app.domain.exceptions.PasswordMatchesException;
 import app.domain.model.AccessToken;
 import app.domain.model.RefreshToken;
@@ -63,6 +64,11 @@ public class UserAuthCases<T extends BaseUserModel> {
     @Transactional(rollbackFor = Exception.class)
     public void getResetToken(ResetTokenCommand command) {
         String token = passwordResetTokenService.generateResetToken(command.email());
+        try {
+            userService.getByEmail(command.email());
+        } catch (NotFoundException e) {
+            return;
+        }
         emailSender.sendEmail(command.email(), "Password reset", token);
     }
 
@@ -70,6 +76,9 @@ public class UserAuthCases<T extends BaseUserModel> {
     public void resetPassword(ResetPasswordCommand command) {
         T user = passwordResetTokenService.getUserByToken(command.resetToken());
         ensurePasswordChanged(command.newPassword(), user.getHashedPassword());
+        if (!passwordResetTokenService.consumeToken(command.resetToken())) {
+            throw new InvalidDataException("Invalid reset token");
+        }
         passwordResetTokenService.resetPassword(user, command.newPassword());
         refreshTokenProvider.revokeAll(user.getId());
         accessTokenProvider.revokeAll(user.getId());
@@ -79,6 +88,5 @@ public class UserAuthCases<T extends BaseUserModel> {
         if (passwordHasher.validate(newPassword, oldPasswordHash)) {
             throw new PasswordMatchesException("old password and new one can't be the same");
         }
-
     }
 }
