@@ -62,6 +62,7 @@ public class ValidateInterceptor implements ServerInterceptor {
             }
 
             private void abortCall(ServerCall<ReqT, RespT> call, Status status, String message) {
+                aborted = true;
                 call.close(
                         status.withDescription(message),
                         new Metadata()
