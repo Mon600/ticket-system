@@ -13,7 +13,7 @@ RUN --mount=type=cache,target=/root/.gradle \
 FROM eclipse-temurin:25-jre AS extractor
 WORKDIR /extracted
 COPY --from=builder /workspace/build/libs/*.jar app.jar
-RUN java -Djarmode=layertools -jar app.jar extract
+RUN java -Djarmode=tools -jar app.jar extract --layers --destination extracted
 
 FROM eclipse-temurin:25-jre AS runtime
 WORKDIR /app
@@ -21,10 +21,10 @@ WORKDIR /app
 RUN addgroup --system spring && adduser --system --ingroup spring spring
 USER spring:spring
 
-COPY --from=extractor /extracted/dependencies/ ./
-COPY --from=extractor /extracted/spring-boot-loader/ ./
-COPY --from=extractor /extracted/snapshot-dependencies/ ./
-COPY --from=extractor /extracted/application/ ./
+COPY --from=extractor /extracted/extracted/dependencies/ ./
+COPY --from=extractor /extracted/extracted/spring-boot-loader/ ./
+COPY --from=extractor /extracted/extracted/snapshot-dependencies/ ./
+COPY --from=extractor /extracted/extracted/application/ ./
 
 ENV JAVA_OPTS="-XX:MaxRAMPercentage=75.0"
-ENTRYPOINT ["sh", "-c", "exec java $JAVA_OPTS org.springframework.boot.loader.launch.JarLauncher"]
+ENTRYPOINT ["sh", "-c", "exec java $JAVA_OPTS -jar app.jar"]
