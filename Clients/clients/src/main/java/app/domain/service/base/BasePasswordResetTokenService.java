@@ -2,9 +2,9 @@ package app.domain.service.base;
 
 import app.domain.exceptions.NotFoundException;
 import app.domain.model.base.BaseUserModel;
-import app.domain.port.redis.base.BaseRedisRepository;
 import app.domain.port.repository.base.BaseUserRepository;
 import app.domain.port.security.PasswordHasher;
+import app.domain.port.storage.base.BaseStorageRepository;
 
 import java.security.SecureRandom;
 import java.util.Base64;
@@ -14,7 +14,7 @@ import static java.util.Base64.getUrlEncoder;
 
 public class BasePasswordResetTokenService<T extends BaseUserModel> implements PasswordResetTokenService<T> {
     private final BaseUserRepository<T> userRepository;
-    private final BaseRedisRepository<String> redisRepository;
+    private final BaseStorageRepository<String> redisRepository;
     private final String cacheKeyPrefix;
     private final PasswordHasher passwordHasher;
     private final SecureRandom secureRandom = new SecureRandom();
@@ -22,7 +22,7 @@ public class BasePasswordResetTokenService<T extends BaseUserModel> implements P
 
     public BasePasswordResetTokenService (
             BaseUserRepository<T> userRepository,
-            BaseRedisRepository<String> redisRepository,
+            BaseStorageRepository<String> redisRepository,
             String cacheKeyPrefix,
             PasswordHasher passwordHasher) {
         this.userRepository = userRepository;

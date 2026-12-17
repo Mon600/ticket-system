@@ -12,7 +12,7 @@ import org.springframework.stereotype.Component;
 
 @Component
 @GlobalServerInterceptor
-@Order(0)
+@Order(2)
 public class ValidateInterceptor implements ServerInterceptor {
     private final Validator validator = ValidatorFactory.newBuilder().build();
 
@@ -24,8 +24,13 @@ public class ValidateInterceptor implements ServerInterceptor {
         ServerCall.Listener<ReqT> delegate = next.startCall(call, headers);
 
         return new ForwardingServerCallListener.SimpleForwardingServerCallListener<ReqT>(delegate) {
+            private boolean aborted = false;
+
             @Override
             public void onMessage(ReqT message) {
+                if (aborted) {
+                    return;
+                }
                 if (message instanceof Message protoMessage) {
                     try {
                         ValidationResult result = validator.validate(protoMessage);
@@ -47,6 +52,13 @@ public class ValidateInterceptor implements ServerInterceptor {
                     }
                 }
                 super.onMessage(message);
+            }
+
+            @Override
+            public void onHalfClose() {
+                if (!aborted) {
+                    super.onHalfClose();
+                }
             }
 
             private void abortCall(ServerCall<ReqT, RespT> call, Status status, String message) {

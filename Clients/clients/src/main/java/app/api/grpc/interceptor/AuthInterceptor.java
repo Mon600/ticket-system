@@ -15,7 +15,7 @@ import org.springframework.stereotype.Component;
 
 @Component
 @GlobalServerInterceptor
-@Order(1)
+@Order(3)
 @Slf4j
 @RequiredArgsConstructor
 public class AuthInterceptor implements ServerInterceptor {
@@ -26,7 +26,6 @@ public class AuthInterceptor implements ServerInterceptor {
     public <ReqT, RespT> ServerCall.Listener<ReqT> interceptCall(ServerCall<ReqT, RespT> call,
                                                                  Metadata headers,
                                                                  ServerCallHandler<ReqT, RespT> next) {
-    log.info(call.getMethodDescriptor().getFullMethodName());
     try {
         if (accessPolicy.isPublicMethod(call)) {
             return next.startCall(call, headers);

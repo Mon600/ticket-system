@@ -41,7 +41,7 @@ public class BaseRepositoryAdapter <
 
     @Override
     public D saveAndFlush(D model) {
-        E entity = mapper.toEntity(model);;
+        E entity = mapper.toEntity(model);
         E savedEntity = repository.saveAndFlush(entity);
         return mapper.toDomain(savedEntity);
     }

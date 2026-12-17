@@ -4,7 +4,7 @@ import app.domain.model.AccessToken;
 import app.domain.model.Client;
 import app.domain.model.Employee;
 import app.domain.model.RefreshToken;
-import app.domain.port.redis.base.BaseRedisRepository;
+import app.domain.port.storage.base.BaseStorageRepository;
 import app.domain.port.repository.base.BaseUserRepository;
 import app.domain.port.security.PasswordHasher;
 import app.domain.port.security.TokenProvider;
@@ -30,7 +30,7 @@ public class ServiceConfig {
     @Bean
     public PasswordResetTokenService<Client> clientPasswordResetTokenService(
             BaseUserRepository<Client> userRepository,
-            @Qualifier("resetTokenRedisRepository") BaseRedisRepository<String> redisRepository,
+            @Qualifier("resetTokenRedisRepository") BaseStorageRepository<String> redisRepository,
             PasswordHasher passwordHasher
 
     ) {
@@ -45,7 +45,7 @@ public class ServiceConfig {
     @Bean
     public PasswordResetTokenService<Employee> employeePasswordResetTokenService(
             BaseUserRepository<Employee> userRepository,
-            @Qualifier("resetTokenRedisRepository") BaseRedisRepository<String> redisRepository,
+            @Qualifier("resetTokenRedisRepository") BaseStorageRepository<String> redisRepository,
             PasswordHasher passwordHasher
 
     ) {

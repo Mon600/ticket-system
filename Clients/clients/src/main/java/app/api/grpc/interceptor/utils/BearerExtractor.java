@@ -10,6 +10,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
+import java.util.UUID;
+
 @Slf4j
 @Component
 @RequiredArgsConstructor
@@ -27,7 +29,7 @@ public class BearerExtractor {
         if (authorization == null || !authorization.startsWith("Bearer ")) {
             throw new NoHeaderException("No authorization headers or token");
         }
-        String token = authorization.substring(7);
+        String token = authorization.substring("Bearer ".length() );
         if (token.isBlank()) {
             throw new NoHeaderException("No authorization headers or token");
         }
@@ -35,11 +37,11 @@ public class BearerExtractor {
             throw new InvalidTokenException("Invalid token");
         }
 
-        String userId = tokenProvider.getSubject(token);
+        UUID userId = tokenProvider.getSubject(token);
         String role = tokenProvider.getRole(token).toString();
 
         return Context.current()
-                .withValue(USER_ID_CONTEXT_KEY, userId)
+                .withValue(USER_ID_CONTEXT_KEY, userId.toString())
                 .withValue(ACCESS_TOKEN_CONTEXT_KEY, token)
                 .withValue(ROLE_CONTEXT_KEY, role);
     }

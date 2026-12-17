@@ -20,13 +20,13 @@ public abstract class BaseUserEntity extends BaseEntity{
     @Column(name = "last_name", length = 128, nullable = false)
     private String lastName;
 
-    @Column(name = "email", unique = true)
+    @Column(name = "email", unique = true, nullable = false)
     private String email;
 
     @Column(name = "phone_number", unique = true, length = 25)
     private String phoneNumber;
 
-    @Column(name = "hashed_password")
+    @Column(name = "hashed_password", nullable = false)
     private String hashedPassword;
 
     @Column(name = "role", length = 32, nullable = false)

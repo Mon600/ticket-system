@@ -1,6 +1,5 @@
 package app.domain.service.base;
 
-import app.domain.exceptions.InvalidDataException;
 import app.domain.exceptions.NotFoundException;
 import app.domain.model.base.BaseUserModel;
 import app.domain.port.repository.base.BaseUserRepository;
@@ -56,14 +55,10 @@ public class BaseUserService <T extends BaseUserModel> implements UserService<T>
     }
 
     @Override
-    public T changePassword(UUID id, String rawOldPassword, String rawNewPassword) {
+    public T changePassword(UUID id, String rawNewPassword) {
         T existsUser = getOrThrow(id);
-        if (passwordHasher.validate(rawOldPassword, existsUser.getHashedPassword())) {
-            existsUser.setHashedPassword(passwordHasher.hash(rawNewPassword));
-            return repository.saveAndFlush(existsUser);
-        } else {
-            throw new InvalidDataException("Wrong password.");
-        }
+        existsUser.setHashedPassword(passwordHasher.hash(rawNewPassword));
+        return repository.saveAndFlush(existsUser);
     }
 
     @Override

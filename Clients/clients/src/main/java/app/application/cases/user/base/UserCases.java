@@ -3,6 +3,7 @@ package app.application.cases.user.base;
 import app.application.cases.user.commands.EditCommand;
 import app.application.mapper.base.UserCommandMapper;
 import app.application.mapper.base.UserResultMapper;
+import app.domain.model.AccessToken;
 import app.domain.model.RefreshToken;
 import app.domain.model.base.BaseUserModel;
 import app.domain.port.security.TokenProvider;
@@ -24,6 +25,7 @@ public class UserCases <T extends BaseUserModel, R extends Record>{
     private final UserResultMapper<T, R> userResultMapper;
     private final UserCommandMapper<T> userCommandMapper;
     private final TokenProvider<RefreshToken> refreshTokenRefreshTokenService;
+    private final TokenProvider<AccessToken> accessTokenTokenProvider;
 
 
     @Transactional(rollbackFor = Exception.class, readOnly = true)
@@ -54,6 +56,7 @@ public class UserCases <T extends BaseUserModel, R extends Record>{
     public R deleteUser(UUID id) {
         R deletedUser = userResultMapper.toResult(userService.delete(id));
         refreshTokenRefreshTokenService.revokeAll(id);
+        accessTokenTokenProvider.revokeAll(id);
         return deletedUser;
     }
 }

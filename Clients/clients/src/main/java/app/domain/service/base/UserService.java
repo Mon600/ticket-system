@@ -16,7 +16,7 @@ public interface UserService<T extends BaseUserModel> {
 
     T edit(UUID id, T user);
 
-    T changePassword(UUID id, String rawOldPassword, String rawNewPassword);
+    T changePassword(UUID id, String rawNewPassword);
 
     T delete(UUID id);
 

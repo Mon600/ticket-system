@@ -10,7 +10,7 @@ public interface TokenProvider<T extends BaseTokenModel> {
 
     Role getRole(String token);
 
-    String getSubject(String token);
+    UUID getSubject(String token);
 
     String getJti(String token);
 

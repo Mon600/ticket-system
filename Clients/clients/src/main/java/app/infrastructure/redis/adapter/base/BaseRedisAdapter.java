@@ -1,13 +1,12 @@
     package app.infrastructure.redis.adapter.base;
 
-    import app.domain.port.redis.base.BaseRedisRepository;
+    import app.domain.port.storage.base.BaseStorageRepository;
     import org.springframework.data.redis.core.RedisTemplate;
-
 
     import java.time.Duration;
 
 
-    public abstract class BaseRedisAdapter<T> implements BaseRedisRepository<T> {
+    public abstract class BaseRedisAdapter<T> implements BaseStorageRepository<T> {
         private final RedisTemplate<String, T> redisTemplate;
         private final Duration ttl;
 

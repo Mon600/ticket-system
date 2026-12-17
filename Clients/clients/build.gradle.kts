@@ -23,7 +23,8 @@ sourceSets {
 
 dependencies {
     // Миграции
-    // implementation("org.flywaydb:flyway-core:13.13.0")
+    implementation("org.flywaydb:flyway-core:13.13.0")
+    runtimeOnly("org.flywaydb:flyway-database-postgresql:13.14.0")
 
     // Работа с JWT
     implementation("io.jsonwebtoken:jjwt-api:0.13.0")
@@ -44,13 +45,19 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-grpc-server")
     implementation("io.grpc:grpc-stub:1.86.0")
 
+    // Bucket4j
+    implementation("com.bucket4j:bucket4j_jdk17-core:8.23.0")
+
+    //Caffeine
+    implementation("com.github.ben-manes.caffeine:caffeine:3.1.8")
+
     // protobuf
     implementation("com.google.protobuf:protobuf-java:4.36.2")
     implementation("io.grpc:grpc-protobuf:1.86.0")
     implementation("com.google.api.grpc:proto-google-common-protos:2.82.0")
 
     // Spring-boot
-    // implementation("org.springframework.boot:spring-boot-starter-flyway")
+    implementation("org.springframework.boot:spring-boot-starter-flyway")
     implementation("org.springframework.boot:spring-boot-starter-mail")
     implementation("org.springframework.boot:spring-boot-starter-data-redis")
     implementation("org.springframework.boot:spring-boot-starter-data-jpa")

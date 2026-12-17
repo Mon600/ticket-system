@@ -6,6 +6,8 @@ import app.domain.model.RefreshToken;
 import app.domain.port.security.TokenProvider;
 import lombok.AllArgsConstructor;
 
+import java.util.UUID;
+
 
 @AllArgsConstructor
 public class AuthService {
@@ -13,12 +15,12 @@ public class AuthService {
     private final TokenProvider<AccessToken> accessTokenProvider;
 
     public boolean validateTokenPair(String accessToken, String refreshToken) {
-        String accessSubject = accessTokenProvider.getSubject(accessToken);
-        String refreshSubject = refreshTokenProvider.getSubject(refreshToken);
-        if (!accessSubject.equals(refreshSubject)) {
-            return false;
+        if (accessTokenProvider.validateToken(accessToken) && refreshTokenProvider.validateToken(refreshToken)) {
+            UUID accessSubject = accessTokenProvider.getSubject(accessToken);
+            UUID refreshSubject = refreshTokenProvider.getSubject(refreshToken);
+            return accessSubject.equals(refreshSubject);
         }
-        return accessTokenProvider.validateToken(accessToken) && refreshTokenProvider.validateToken(refreshToken);
+        return false;
     }
 
     public AccessToken generateAccessByRefreshToken(String refreshToken) {

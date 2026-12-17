@@ -8,6 +8,7 @@ import app.application.cases.auth.commands.ResetPasswordCommand;
 import app.application.cases.auth.commands.ResetTokenCommand;
 import app.application.cases.token.TokenCases;
 import app.application.cases.token.results.TokenPair;
+import app.domain.exceptions.InvalidDataException;
 import app.domain.exceptions.PasswordMatchesException;
 import app.domain.model.AccessToken;
 import app.domain.model.RefreshToken;
@@ -47,11 +48,13 @@ public class UserAuthCases<T extends BaseUserModel> {
 
     @Transactional(rollbackFor = Exception.class)
     public TokenPair changePassword(String accessToken, ChangePasswordCommand command) {
-        if (command.newPassword().equals(command.oldPassword())) {
-            throw new PasswordMatchesException("New password can't be the same as current one");
+        UUID userId = accessTokenProvider.getSubject(accessToken);
+        T user = userService.get(userId);
+        if (!passwordHasher.validate(command.oldPassword(), user.getHashedPassword())) {
+            throw new InvalidDataException("Wrong password");
         }
-        UUID userId = UUID.fromString(accessTokenProvider.getSubject(accessToken));
-        T user = userService.changePassword(userId, command.oldPassword(), command.newPassword());
+        ensurePasswordChanged(command.newPassword(), user.getHashedPassword());
+        user = userService.changePassword(userId, command.newPassword());
         refreshTokenProvider.revokeAll(user.getId());
         accessTokenProvider.revokeAll(user.getId());
         return tokenCases.issueTokens(user.getId(), user.getRole());
@@ -66,11 +69,16 @@ public class UserAuthCases<T extends BaseUserModel> {
     @Transactional(rollbackFor = Exception.class)
     public void resetPassword(ResetPasswordCommand command) {
         T user = passwordResetTokenService.getUserByToken(command.resetToken());
-        if (passwordHasher.validate(command.newPassword(), user.getHashedPassword())) {
-            throw new PasswordMatchesException("old password and new one can't be the same");
-        }
+        ensurePasswordChanged(command.newPassword(), user.getHashedPassword());
         passwordResetTokenService.resetPassword(user, command.newPassword());
         refreshTokenProvider.revokeAll(user.getId());
         accessTokenProvider.revokeAll(user.getId());
+    }
+
+    private void ensurePasswordChanged(String newPassword, String oldPasswordHash) {
+        if (passwordHasher.validate(newPassword, oldPasswordHash)) {
+            throw new PasswordMatchesException("old password and new one can't be the same");
+        }
+
     }
 }

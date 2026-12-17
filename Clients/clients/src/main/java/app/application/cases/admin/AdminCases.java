@@ -6,6 +6,7 @@ import app.application.cases.user.results.ClientResult;
 import app.application.mapper.base.RegisterCommandMapper;
 import app.application.mapper.client.ClientResultMapper;
 import app.application.mapper.employee.EmployeeResultMapper;
+import app.domain.model.AccessToken;
 import app.domain.model.Client;
 import app.domain.model.Employee;
 import app.domain.model.RefreshToken;
@@ -30,6 +31,7 @@ public class AdminCases {
     private final EmployeeResultMapper employeeResultMapper;
     private final ClientResultMapper clientResultMapper;
     private final TokenProvider<RefreshToken> refreshTokenProvider;
+    private final TokenProvider<AccessToken> accessTokenTokenProvider;
     private final EmailSender emailSender;
     private final RegisterCommandMapper<Employee, EmployeeRegisterCommand> commandMapper;
 
@@ -51,6 +53,7 @@ public class AdminCases {
     public BaseUserResult delete(UUID uuid) {
         BaseUserResult deletedEmployee = employeeResultMapper.toResult(employeeUserService.delete(uuid));
         refreshTokenProvider.revokeAll(uuid);
+        accessTokenTokenProvider.revokeAll(uuid);
         return deletedEmployee;
     }
 

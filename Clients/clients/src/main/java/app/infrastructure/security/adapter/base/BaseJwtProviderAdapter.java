@@ -56,9 +56,9 @@ public abstract class BaseJwtProviderAdapter<T extends BaseTokenModel> implement
     public abstract T validateAndGetToken(String token);
 
     @Override
-    public String getSubject(String token) {
+    public UUID getSubject(String token) {
         Claims claims = getClaims(token);
-        return claims.getSubject();
+        return UUID.fromString(claims.getSubject());
     }
 
     @Override
