@@ -102,7 +102,7 @@ class AuthInterceptorTest {
 
         assertThat(listener).isNotNull();
         assertThat(userIdInsideCall.get()).isEqualTo(USER_ID.toString());
-        verify(accessPolicy).CheckAccess(call, ctx);
+        verify(accessPolicy).checkAccess(call, ctx);
         verify(call, never()).close(any(), any());
     }
 
@@ -152,7 +152,7 @@ class AuthInterceptorTest {
         Context ctx = Context.current();
         when(accessPolicy.isPublicMethod(call)).thenReturn(false);
         when(bearerExtractor.extractToken(headers)).thenReturn(ctx);
-        doThrow(new NoAccessException("Forbidden")).when(accessPolicy).CheckAccess(call, ctx);
+        doThrow(new NoAccessException("Forbidden")).when(accessPolicy).checkAccess(call, ctx);
 
         interceptor.interceptCall(call, headers, next);
 
@@ -185,7 +185,6 @@ class AuthInterceptorTest {
 
         assertThat(listener).isNotNull();
         assertThat(listener).isNotSameInstanceAs(delegate);
-        // вызовы жизненного цикла на пустом listener не падают
         listener.onHalfClose();
         listener.onCancel();
     }

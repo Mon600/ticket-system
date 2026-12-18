@@ -68,22 +68,22 @@ class AccessPolicyTest {
     @DisplayName("публичный метод доступен без роли")
     void publicMethodAllowedWithoutRole() {
         ServerCall<Object, Object> call = GrpcTestCalls.unaryCall(PUBLIC_METHOD);
-        assertDoesNotThrow(() -> policy.CheckAccess(call, Context.current()));
+        assertDoesNotThrow(() -> policy.checkAccess(call, Context.current()));
     }
 
     @Test
     @DisplayName("метод вне списков доступен любому аутентифицированному пользователю")
     void unrestrictedMethodAllowedForAnyRole() {
         ServerCall<Object, Object> call = GrpcTestCalls.unaryCall(ANY_AUTHENTICATED_METHOD);
-        assertDoesNotThrow(() -> policy.CheckAccess(call, contextWithRole("CLIENT")));
+        assertDoesNotThrow(() -> policy.checkAccess(call, contextWithRole("CLIENT")));
     }
 
     @Test
     @DisplayName("EMPLOYEE и ADMIN проходят к employee-only методу")
     void employeeAndAdminAllowed() {
         ServerCall<Object, Object> call = GrpcTestCalls.unaryCall(EMPLOYEE_METHOD);
-        assertDoesNotThrow(() -> policy.CheckAccess(call, contextWithRole("EMPLOYEE")));
-        assertDoesNotThrow(() -> policy.CheckAccess(call, contextWithRole("ADMIN")));
+        assertDoesNotThrow(() -> policy.checkAccess(call, contextWithRole("EMPLOYEE")));
+        assertDoesNotThrow(() -> policy.checkAccess(call, contextWithRole("ADMIN")));
     }
 
     @Test
@@ -91,7 +91,7 @@ class AccessPolicyTest {
     void clientDenied() {
         ServerCall<Object, Object> call = GrpcTestCalls.unaryCall(EMPLOYEE_METHOD);
         assertThrows(NoAccessException.class,
-                () -> policy.CheckAccess(call, contextWithRole("CLIENT")));
+                () -> policy.checkAccess(call, contextWithRole("CLIENT")));
     }
 
     @Test
@@ -99,7 +99,7 @@ class AccessPolicyTest {
     void missingRoleDenied() {
         ServerCall<Object, Object> call = GrpcTestCalls.unaryCall(EMPLOYEE_METHOD);
         assertThrows(NoAccessException.class,
-                () -> policy.CheckAccess(call, Context.current()));
+                () -> policy.checkAccess(call, Context.current()));
     }
 
     @Test
@@ -107,7 +107,7 @@ class AccessPolicyTest {
     void adminOnlyMethod() {
         ServerCall<Object, Object> call = GrpcTestCalls.unaryCall(ADMIN_METHOD);
         assertThrows(NoAccessException.class,
-                () -> policy.CheckAccess(call, contextWithRole("EMPLOYEE")));
-        assertDoesNotThrow(() -> policy.CheckAccess(call, contextWithRole("ADMIN")));
+                () -> policy.checkAccess(call, contextWithRole("EMPLOYEE")));
+        assertDoesNotThrow(() -> policy.checkAccess(call, contextWithRole("ADMIN")));
     }
 }
