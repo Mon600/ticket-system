@@ -26,7 +26,7 @@ public class AccessPolicy {
         return authProperties.isEmployeeOnly(fullMethodName);
     }
 
-    public <ReqT, RespT> void CheckAccess(ServerCall<ReqT, RespT> call, Context ctx) {
+    public <ReqT, RespT> void checkAccess(ServerCall<ReqT, RespT> call, Context ctx) {
         String fullMethodName = call.getMethodDescriptor().getFullMethodName();
         if (isPublicMethod(call)) {
             return;

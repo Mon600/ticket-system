@@ -32,14 +32,6 @@ spring:
       ddl-auto: validate
     show-sql: false
 grpc:
-  limited-methods:
-    - "EmployeeAuthService/Login"
-    - "EmployeeAuthService/ChangePassword"
-    - "EmployeeAuthService/GetResetPasswordToken"
-    - "ClientAuthService/Register"
-    - "ClientAuthService/Login"
-    - "ClientAuthService/GetResetPasswordToken"
-    - "ClientAuthService/ChangePassword"
   auth:
     employees-only-methods:
       - methods:
@@ -69,3 +61,22 @@ grpc:
       - "TokenService/RefreshToken"
       - grpc.reflection.v1.ServerReflection/ServerReflectionInfo
       - grpc.reflection.v1alpha.ServerReflection/ServerReflectionInfo
+rate-limit:
+  trust-proxy: true
+  default-limit:
+    capacity: 50
+    refill-tokens: 50
+    refill-period: 1m
+  heavy-limit:
+    capacity: 5
+    refill-tokens: 5
+    refill-period: 1m
+  heavy-methods:
+    methods:
+      - "EmployeeAuthService/Login"
+      - "EmployeeAuthService/ChangePassword"
+      - "EmployeeAuthService/GetResetPasswordToken"
+      - "ClientAuthService/Register"
+      - "ClientAuthService/Login"
+      - "ClientAuthService/GetResetPasswordToken"
+      - "ClientAuthService/ChangePassword"

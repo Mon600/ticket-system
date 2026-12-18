@@ -7,12 +7,12 @@ import java.security.SecureRandom;
 
 @Service
 public class PasswordGeneratorAdapter implements PasswordGenerator {
-    private static final String BASE62_ALPHABET = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-+!_#";
+    private static final String BASE62_ALPHABET = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-+!_#&?$@%*=";
     private static final SecureRandom SECURE_RANDOM = new SecureRandom();
 
     public String generate(int length) {
         if (length <= 0) {
-            throw new IllegalArgumentException("Длина должна быть больше 0");
+            throw new IllegalArgumentException("Length can't be more then 0");
         }
 
         StringBuilder sb = new StringBuilder(length);

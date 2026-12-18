@@ -25,7 +25,7 @@ public class EmailSenderAdapter implements EmailSender {
         message.setTo(email);
         message.setSubject(subject);
         message.setText(body);
-
         mailSender.send(message);
+
     }
 }

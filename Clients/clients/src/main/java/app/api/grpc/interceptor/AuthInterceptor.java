@@ -31,7 +31,7 @@ public class AuthInterceptor implements ServerInterceptor {
             return next.startCall(call, headers);
         }
         Context ctx = bearerExtractor.extractToken(headers);
-        accessPolicy.CheckAccess(call, ctx);
+        accessPolicy.checkAccess(call, ctx);
         return Contexts.interceptCall(ctx, call, headers, next);
     } catch (NoHeaderException e) {
         return abortCall(call, Status.UNAUTHENTICATED, "No bearer headers");

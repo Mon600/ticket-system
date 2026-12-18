@@ -63,7 +63,7 @@ public class AccessJwtProviderAdapter extends BaseJwtProviderAdapter<AccessToken
     @Override
     public AccessToken validateAndGetToken(String token) {
         Claims claims = getClaims(token);
-        Date exparationDate = claims.getExpiration();
+        Date expirationDate = claims.getExpiration();
         Role role = Role.valueOf(claims.get("role", String.class));
         UUID jti = UUID.fromString(claims.get("jti", String.class));
         Date issuedAtDate = claims.getIssuedAt();
@@ -76,7 +76,7 @@ public class AccessJwtProviderAdapter extends BaseJwtProviderAdapter<AccessToken
             return null;
         }
         UUID subject = UUID.fromString(claims.getSubject());
-        return new AccessToken(jti, token, role, subject, exparationDate.toInstant());
+        return new AccessToken(jti, token, role, subject, expirationDate.toInstant());
     }
 
     @Override
