@@ -20,16 +20,24 @@ jobs:
     - name: Set up Gradle
       uses: gradle/actions/setup-gradle@v6
 
-    - name: make gradle executable
+    - name: make gradle executable in auth module
       working-directory: ./Clients/clients
+      run: chmod +x ./gradlew
+
+    - name: make gradle executable in ticket module
+      working-directory: ./Tickets/tickets
       run: chmod +x ./gradlew
 
     - name: Build and test
       working-directory: ./Clients/clients
       run: ./gradlew build test
     
-    - name: Build executable JAR
+    - name: Build executable JAR in auth module
       working-directory: ./Clients/clients
+      run: ./gradlew bootJar --no-daemon
+
+    - name: Build executable JAR in ticket module
+      working-directory: ./Tickets/tickets
       run: ./gradlew bootJar --no-daemon
 
     - name: Upload test reports on failure
