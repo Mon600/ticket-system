@@ -13,7 +13,9 @@ import java.util.UUID;
 @Setter
 @SuperBuilder
 @AllArgsConstructor
-@Table(name = "messages")
+@Table(name = "messages", indexes = {
+        @Index(name = "idx_ticket_uuid", columnList = "ticket_id")
+})
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class MessageEntity extends BaseAuditableEntity {
     @Column(name = "text", length = 1024, nullable = false)

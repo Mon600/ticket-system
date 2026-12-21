@@ -19,12 +19,12 @@ public class TicketService {
         message.setTicketUuid(savedTicket.getId());
         Message savedMessage = messageRepository.save(message);
         savedTicket.addMessage(savedMessage.getId());
-        return savedTicket;
+        return ticketRepository.save(savedTicket);
     }
 
     public Ticket edit(UUID ticketId, Boolean status) {
         Ticket existsTicket = ticketRepository.findById(ticketId);
-        existsTicket.setClosed(status);
+        existsTicket.setIsClosed(status);
         return ticketRepository.save(existsTicket);
     }
 

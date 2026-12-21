@@ -2,6 +2,7 @@ package app.domain.model;
 
 import app.domain.model.base.BaseModel;
 import app.domain.model.enums.Cause;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.SuperBuilder;
@@ -18,7 +19,8 @@ public class Ticket extends BaseModel {
     private UUID clientUuid;
     private UUID employeeUuid;
     private Cause cause;
-    private Boolean closed;
+    private Boolean isClosed;
+    @Builder.Default
     private List<UUID> messages = new ArrayList<>();
 
     public void addMessage(UUID uuid) {
