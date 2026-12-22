@@ -12,6 +12,9 @@ repositories {
 }
 
 dependencies {
+    //validation
+    implementation("jakarta.validation:jakarta.validation-api:3.1.1")
+
     //MapStruct
     implementation("org.mapstruct:mapstruct:1.6.3")
     annotationProcessor("org.mapstruct:mapstruct-processor:1.6.3")

@@ -13,14 +13,8 @@ import java.util.UUID;
 @Mapper(config = PersistenceMapperConfig.class)
 public interface TicketPersistenceMapper extends BasePersistenceMapper<Ticket, TicketEntity> {
     @Override
-
     Ticket toDomain(TicketEntity entity);
 
     @Override
-    @Mapping(target = "messages", ignore = true)
     TicketEntity toEntity(Ticket domain);
-
-    default UUID map(MessageEntity messageEntity) {
-        return messageEntity != null ? messageEntity.getId() : null;
-    }
 }

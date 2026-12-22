@@ -24,6 +24,11 @@ public class TicketRepositoryAdapter implements TicketRepository {
     }
 
     @Override
+    public Ticket saveAndFlush(Ticket model) {
+        return mapper.toDomain(jpaRepository.saveAndFlush(mapper.toEntity(model)));
+    }
+
+    @Override
     public Ticket findOneByStatus(Boolean status) {
         return jpaRepository.findFirstByIsClosedOrderByCreatedAtDesc(status)
                 .map(mapper::toDomain)

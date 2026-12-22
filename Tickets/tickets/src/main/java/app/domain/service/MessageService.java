@@ -1,7 +1,6 @@
 package app.domain.service;
 
 import app.domain.model.Message;
-import app.domain.model.Ticket;
 import app.domain.port.repository.MessageRepository;
 import lombok.AllArgsConstructor;
 
@@ -12,6 +11,10 @@ import java.util.UUID;
 public class MessageService {
     private final MessageRepository messageRepository;
 
+    public Message get(UUID uuid) {
+        return messageRepository.findById(uuid);
+    }
+
     public List<Message> getByTicketUuid(UUID ticketUuid) {
         return messageRepository.findByTicketUuid(ticketUuid);
     }
@@ -20,7 +23,8 @@ public class MessageService {
         return messageRepository.findByTextAndTicketUuid(ticketUuid, text);
     }
 
-    public Message create(Message message) {
+    public Message create(Message message)
+    {
         return messageRepository.save(message);
     }
 

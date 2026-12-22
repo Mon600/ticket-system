@@ -1,9 +1,11 @@
 package app.infrastructure.adapter.repository;
 
 import app.domain.model.Message;
+import app.domain.model.Ticket;
 import app.domain.port.repository.MessageRepository;
 import app.domain.exception.NotFoundException;
 import app.infrastructure.persistence.entity.MessageEntity;
+import app.infrastructure.persistence.entity.TicketEntity;
 import app.infrastructure.persistence.mapper.MessagePersistenceMapper;
 import app.infrastructure.persistence.repository.MessageJpaRepository;
 import lombok.RequiredArgsConstructor;
@@ -15,6 +17,7 @@ import java.util.UUID;
 @Repository
 @RequiredArgsConstructor
 public class MessageRepositoryAdapter implements MessageRepository {
+    private final TicketRepositoryAdapter ticketRepository;
     private final MessageJpaRepository jpaRepository;
     private final MessagePersistenceMapper mapper;
 
@@ -34,7 +37,14 @@ public class MessageRepositoryAdapter implements MessageRepository {
 
     @Override
     public Message save(Message model) {
-        return mapper.toDomain(jpaRepository.save(mapper.toEntity(model)));
+        Ticket ticket = ticketRepository.findById(model.getTicketUuid());
+        return mapper.toDomain(jpaRepository.save(mapper.toEntity(model, ticket)));
+    }
+
+    @Override
+    public Message saveAndFlush(Message model) {
+        Ticket ticket = ticketRepository.findById(model.getTicketUuid());
+        return mapper.toDomain(jpaRepository.saveAndFlush(mapper.toEntity(model, ticket)));
     }
 
     @Override

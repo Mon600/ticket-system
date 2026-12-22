@@ -25,7 +25,7 @@ public class MessageEntity extends BaseAuditableEntity {
     private UUID userUuid;
 
     @Column(name = "user_role", nullable = false)
-    private String role;
+    private String userRole;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "ticket_id", nullable = false)

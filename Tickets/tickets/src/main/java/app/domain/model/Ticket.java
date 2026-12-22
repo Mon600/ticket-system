@@ -20,10 +20,5 @@ public class Ticket extends BaseModel {
     private UUID employeeUuid;
     private Cause cause;
     private Boolean isClosed;
-    @Builder.Default
-    private List<UUID> messages = new ArrayList<>();
 
-    public void addMessage(UUID uuid) {
-        messages.add(uuid);
-    }
 }
