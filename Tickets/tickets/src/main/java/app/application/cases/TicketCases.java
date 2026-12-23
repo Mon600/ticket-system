@@ -26,7 +26,6 @@ public class TicketCases {
     public Ticket create(TicketCreationCommand command) {
         MessageCreationCommand messageCreationCommand = command.message();
         Ticket ticket = ticketService.create(ticketCommandMapper.toDomainFromCreation(command));
-        System.out.println(ticket.getCreatedAt());
         messageCases.create(messageCreationCommand, ticket.getId());
         return ticket;
     }

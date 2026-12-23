@@ -25,7 +25,7 @@ public class MessageService {
 
     public Message create(Message message)
     {
-        return messageRepository.save(message);
+        return messageRepository.saveAndFlush(message);
     }
 
     public Message edit(UUID uuid, String text) {

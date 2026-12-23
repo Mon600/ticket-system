@@ -10,6 +10,7 @@ import org.mapstruct.Mapping;
 
 @Mapper(config = PersistenceMapperConfig.class, uses= TicketPersistenceMapper.class)
 public interface MessagePersistenceMapper {
+    @Mapping(target = "ticketUuid", source = "entity.ticket.id")
     Message toDomain(MessageEntity entity);
 
     @Mapping(target = "id", source = "domain.id")

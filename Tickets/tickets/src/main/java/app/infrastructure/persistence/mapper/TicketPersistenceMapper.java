@@ -16,5 +16,6 @@ public interface TicketPersistenceMapper extends BasePersistenceMapper<Ticket, T
     Ticket toDomain(TicketEntity entity);
 
     @Override
+    @Mapping(target = "messages", ignore = true)
     TicketEntity toEntity(Ticket domain);
 }
